@@ -1,0 +1,198 @@
+[
+ {
+  "slug": "PatchPEExtended",
+  "path": "ibay770/PatchPEExtended",
+  "tag": "v1.0.0",
+  "x64_zip": "https://gitlab.com/api/v4/projects/81381031/packages/generic/PatchPEExtended/1.0.0/PatchPEExtended-v1.0.0-portable.zip",
+  "x86_zip": "https://gitlab.com/api/v4/projects/81381031/packages/generic/PatchPEExtended/1.0.0/PatchPEExtended-v1.0.0-portable-x86.zip"
+ },
+ {
+  "slug": "addressextended",
+  "path": "ibay770/addressextended",
+  "tag": "v1.0.0",
+  "x64_zip": "https://gitlab.com/api/v4/projects/90158951/packages/generic/addressextended/1.0.0/addressextended-v1.0.0-portable.zip",
+  "x86_zip": "https://gitlab.com/api/v4/projects/90158951/packages/generic/addressextended/1.0.0/addressextended-v1.0.0-portable.zip"
+ },
+ {
+  "slug": "bootmodern",
+  "path": "ibay770/bootmodern",
+  "tag": "v1.0.0",
+  "x64_zip": "https://gitlab.com/api/v4/projects/90158958/packages/generic/bootmodern/1.0.0/bootmodern-v1.0.0-portable.zip",
+  "x86_zip": "https://gitlab.com/api/v4/projects/90158958/packages/generic/bootmodern/1.0.0/bootmodern-v1.0.0-portable.zip"
+ },
+ {
+  "slug": "bootrecovery",
+  "path": "ibay770/bootrecovery",
+  "tag": "v1.0.0",
+  "x64_zip": "https://gitlab.com/api/v4/projects/90158969/packages/generic/bootrecovery/1.0.0/bootrecovery-v1.0.0-portable.zip",
+  "x86_zip": "https://gitlab.com/api/v4/projects/90158969/packages/generic/bootrecovery/1.0.0/bootrecovery-v1.0.0-portable.zip"
+ },
+ {
+  "slug": "byte_stinker",
+  "path": "ibay770/byte_stinker",
+  "tag": "1.2.0",
+  "x64_zip": "https://gitlab.com/api/v4/projects/75251165/packages/generic/byte_stinker/1.2.0/byte_stinker-1.2.0-portable.zip",
+  "x86_zip": "https://gitlab.com/api/v4/projects/75251165/packages/generic/byte_stinker/1.2.0/byte_stinker-1.2.0-portable-x86.zip"
+ },
+ {
+  "slug": "contextextended",
+  "path": "ibay770/contextextended",
+  "tag": "v1.0.0",
+  "x64_zip": "https://gitlab.com/api/v4/projects/90158975/packages/generic/contextextended/1.0.0/contextextended-v1.0.0-portable.zip",
+  "x86_zip": "https://gitlab.com/api/v4/projects/90158975/packages/generic/contextextended/1.0.0/contextextended-v1.0.0-portable-x86.zip"
+ },
+ {
+  "slug": "crosshairs",
+  "path": "ibay770/crosshairs",
+  "tag": "v1.0.0",
+  "x64_zip": "https://gitlab.com/api/v4/projects/90275100/packages/generic/crosshairs/1.0.0/crosshairs-v1.0.0-portable.zip",
+  "x86_zip": "https://gitlab.com/api/v4/projects/90275100/packages/generic/crosshairs/1.0.0/crosshairs-v1.0.0-portable-x86.zip"
+ },
+ {
+  "slug": "dwmw",
+  "path": "ibay770/dwmw",
+  "tag": "v1.0.0",
+  "x64_zip": "https://gitlab.com/api/v4/projects/90158979/packages/generic/dwmw/1.0.0/dwmw-v1.0.0-portable.zip",
+  "x86_zip": "https://gitlab.com/api/v4/projects/90158979/packages/generic/dwmw/1.0.0/dwmw-v1.0.0-portable-x86.zip"
+ },
+ {
+  "slug": "epsonphotoplus-universal",
+  "path": "ibay770/epsonphotoplus-universal",
+  "tag": "v1.0.0",
+  "x64_zip": "https://gitlab.com/api/v4/projects/87653214/packages/generic/epsonphotoplus-universal/1.0.0/epsonphotoplus-universal-v1.0.0-portable.zip",
+  "x86_zip": "https://gitlab.com/api/v4/projects/87653214/packages/generic/epsonphotoplus-universal/1.0.0/epsonphotoplus-universal-v1.0.0-portable-x86.zip"
+ },
+ {
+  "slug": "exescript",
+  "path": "ibay770/exescript",
+  "tag": "v1.0.0",
+  "x64_zip": "https://gitlab.com/api/v4/projects/90159101/packages/generic/exescript/1.0.0/exescript-v1.0.0-portable.zip",
+  "x86_zip": "https://gitlab.com/api/v4/projects/90159101/packages/generic/exescript/1.0.0/exescript-v1.0.0-portable-x86.zip"
+ },
+ {
+  "slug": "explorerextended",
+  "path": "ibay770/explorerextended",
+  "tag": "v1.0.0",
+  "x64_zip": "https://gitlab.com/api/v4/projects/89853619/packages/generic/explorerextended/1.0.0/explorerextended-v1.0.0-portable.zip",
+  "x86_zip": "https://gitlab.com/api/v4/projects/89853619/packages/generic/explorerextended/1.0.0/explorerextended-v1.0.0-portable-x86.zip"
+ },
+ {
+  "slug": "fastredirect",
+  "path": "ibay770/fastredirect",
+  "tag": "v2.0.1",
+  "x64_zip": "https://gitlab.com/api/v4/projects/90107512/packages/generic/fastredirect/2.0.1/fastredirect-v2.0.1-portable.zip",
+  "x86_zip": "https://gitlab.com/api/v4/projects/90107512/packages/generic/fastredirect/2.0.1/fastredirect-v2.0.1-portable-x86.zip"
+ },
+ {
+  "slug": "fastunpack",
+  "path": "ibay770/fastunpack",
+  "tag": "v1.0.0",
+  "x64_zip": "https://gitlab.com/api/v4/projects/90158980/packages/generic/fastunpack/1.0.0/fastunpack-v1.0.0-portable.zip",
+  "x86_zip": "https://gitlab.com/api/v4/projects/90158980/packages/generic/fastunpack/1.0.0/fastunpack-v1.0.0-portable-x86.zip"
+ },
+ {
+  "slug": "file-modify-reloaded",
+  "path": "ibay770/file-modify-reloaded",
+  "tag": "v1.0.0",
+  "x64_zip": "https://gitlab.com/api/v4/projects/90274612/packages/generic/file-modify-reloaded/1.0.0/file-modify-reloaded-v1.0.0-portable.zip",
+  "x86_zip": "https://gitlab.com/api/v4/projects/90274612/packages/generic/file-modify-reloaded/1.0.0/file-modify-reloaded-v1.0.0-portable-x86.zip"
+ },
+ {
+  "slug": "hebkey",
+  "path": "ibay770/hebkey",
+  "tag": "v1.0.0",
+  "x64_zip": "https://gitlab.com/api/v4/projects/89853265/packages/generic/hebkey/1.0.0/hebkey-v1.0.0-portable.zip",
+  "x86_zip": "https://gitlab.com/api/v4/projects/89853265/packages/generic/hebkey/1.0.0/hebkey-v1.0.0-portable-x86.zip"
+ },
+ {
+  "slug": "justalshell",
+  "path": "ibay770/justalshell",
+  "tag": "v1.0.0",
+  "x64_zip": "https://gitlab.com/api/v4/projects/90158988/packages/generic/justalshell/1.0.0/justalshell-v1.0.0-portable.zip",
+  "x86_zip": "https://gitlab.com/api/v4/projects/90158988/packages/generic/justalshell/1.0.0/justalshell-v1.0.0-portable-x86.zip"
+ },
+ {
+  "slug": "noware",
+  "path": "ibay770/noware",
+  "tag": "v2.3.1",
+  "x64_zip": "https://gitlab.com/api/v4/projects/90210031/packages/generic/noware/2.3.1/noware-v2.3.1-portable.zip",
+  "x86_zip": "https://gitlab.com/api/v4/projects/90210031/packages/generic/noware/2.3.1/noware-v2.3.1-portable-x86.zip"
+ },
+ {
+  "slug": "nowarevm",
+  "path": "ibay770/nowarevm",
+  "tag": "v1.0.0",
+  "x64_zip": "https://gitlab.com/api/v4/projects/90159001/packages/generic/nowarevm/1.0.0/nowarevm-v1.0.0-portable.zip",
+  "x86_zip": "https://gitlab.com/api/v4/projects/90159001/packages/generic/nowarevm/1.0.0/nowarevm-v1.0.0-portable-x86.zip"
+ },
+ {
+  "slug": "paintgpu",
+  "path": "ibay770/paintgpu",
+  "tag": "v1.0.0",
+  "x64_zip": "https://gitlab.com/api/v4/projects/90274583/packages/generic/paintgpu/1.0.0/paintgpu-v1.0.0-portable.zip",
+  "x86_zip": "https://gitlab.com/api/v4/projects/90274583/packages/generic/paintgpu/1.0.0/paintgpu-v1.0.0-portable-x86.zip"
+ },
+ {
+  "slug": "paper-studio",
+  "path": "ibay770/paper-studio",
+  "tag": "v1.0.0",
+  "x64_zip": "https://gitlab.com/api/v4/projects/90275121/packages/generic/paper-studio/1.0.0/paper-studio-v1.0.0-portable.zip",
+  "x86_zip": "https://gitlab.com/api/v4/projects/90275121/packages/generic/paper-studio/1.0.0/paper-studio-v1.0.0-portable-x86.zip"
+ },
+ {
+  "slug": "starboot",
+  "path": "ibay770/starboot",
+  "tag": "v1.0.0",
+  "x64_zip": "https://gitlab.com/api/v4/projects/90159036/packages/generic/starboot/1.0.0/starboot-v1.0.0-portable.zip",
+  "x86_zip": "https://gitlab.com/api/v4/projects/90159036/packages/generic/starboot/1.0.0/starboot-v1.0.0-portable-x86.zip"
+ },
+ {
+  "slug": "starchange",
+  "path": "ibay770/starchange",
+  "tag": "v1.0.0",
+  "x64_zip": "https://gitlab.com/api/v4/projects/90159039/packages/generic/starchange/1.0.0/starchange-v1.0.0-portable.zip",
+  "x86_zip": "https://gitlab.com/api/v4/projects/90159039/packages/generic/starchange/1.0.0/starchange-v1.0.0-portable-x86.zip"
+ },
+ {
+  "slug": "stardialog",
+  "path": "ibay770/stardialog",
+  "tag": "v1.0.0",
+  "x64_zip": "https://gitlab.com/api/v4/projects/86520743/packages/generic/stardialog/1.0.0/stardialog-v1.0.0-portable.zip",
+  "x86_zip": "https://gitlab.com/api/v4/projects/86520743/packages/generic/stardialog/1.0.0/stardialog-v1.0.0-portable-x86.zip"
+ },
+ {
+  "slug": "stardroid",
+  "path": "ibay770/stardroid",
+  "tag": "v1.0.0",
+  "x64_zip": "https://gitlab.com/api/v4/projects/90274582/packages/generic/stardroid/1.0.0/stardroid-v1.0.0-portable.zip",
+  "x86_zip": null
+ },
+ {
+  "slug": "startime",
+  "path": "ibay770/startime",
+  "tag": "v1.0.0",
+  "x64_zip": "https://gitlab.com/api/v4/projects/90275118/packages/generic/startime/1.0.0/startime-v1.0.0-portable.zip",
+  "x86_zip": "https://gitlab.com/api/v4/projects/90275118/packages/generic/startime/1.0.0/startime-v1.0.0-portable-x86.zip"
+ },
+ {
+  "slug": "staruninstaller",
+  "path": "ibay770/staruninstaller",
+  "tag": "v1.0.0",
+  "x64_zip": "https://gitlab.com/api/v4/projects/90159062/packages/generic/staruninstaller/1.0.0/staruninstaller-v1.0.0-portable.zip",
+  "x86_zip": "https://gitlab.com/api/v4/projects/90159062/packages/generic/staruninstaller/1.0.0/staruninstaller-v1.0.0-portable-x86.zip"
+ },
+ {
+  "slug": "unlockerextended",
+  "path": "ibay770/unlockerextended",
+  "tag": "v2.5.0",
+  "x64_zip": "https://gitlab.com/api/v4/projects/86472049/packages/generic/unlockerextended/2.5.0/unlockerextended-v2.5.0-portable.zip",
+  "x86_zip": "https://gitlab.com/api/v4/projects/86472049/packages/generic/unlockerextended/2.5.0/unlockerextended-v2.5.0-portable-x86.zip"
+ },
+ {
+  "slug": "voidsearch",
+  "path": "ibay770/voidsearch",
+  "tag": "v1.0.0",
+  "x64_zip": "https://gitlab.com/api/v4/projects/90159066/packages/generic/voidsearch/1.0.0/voidsearch-v1.0.0-portable.zip",
+  "x86_zip": "https://gitlab.com/api/v4/projects/90159066/packages/generic/voidsearch/1.0.0/voidsearch-v1.0.0-portable-x86.zip"
+ }
+]
