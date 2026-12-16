@@ -1,5 +1,5 @@
 [Setup]
-AppId={fastunpack-ibay770}
+AppId=fastunpack-ibay770-x86
 AppName=FastUnpack
 AppVersion=1.0.0
 AppPublisher=ibay770

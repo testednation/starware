@@ -1,5 +1,5 @@
 [Setup]
-AppId={bootrecovery-ibay770}
+AppId=bootrecovery-ibay770-x64
 AppName=Bootrecovery
 AppVersion=1.0.0
 AppPublisher=ibay770

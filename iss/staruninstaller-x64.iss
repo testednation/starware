@@ -1,5 +1,5 @@
 [Setup]
-AppId={staruninstaller-ibay770}
+AppId=staruninstaller-ibay770-x64
 AppName=StarUninstaller
 AppVersion=1.0.0
 AppPublisher=ibay770

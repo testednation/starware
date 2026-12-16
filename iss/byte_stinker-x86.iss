@@ -1,5 +1,5 @@
 [Setup]
-AppId={byte_stinker-ibay770}
+AppId=byte_stinker-ibay770-x86
 AppName=byte_stinker
 AppVersion=1.2.0
 AppPublisher=ibay770

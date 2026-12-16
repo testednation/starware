@@ -1,5 +1,5 @@
 [Setup]
-AppId={startime-ibay770}
+AppId=startime-ibay770-x64
 AppName=StarTime
 AppVersion=1.0.0
 AppPublisher=ibay770

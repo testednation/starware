@@ -1,5 +1,5 @@
 [Setup]
-AppId={starchange-ibay770}
+AppId=starchange-ibay770-x64
 AppName=StarChange
 AppVersion=1.0.0
 AppPublisher=ibay770

@@ -1,5 +1,5 @@
 [Setup]
-AppId={unlockerextended-ibay770}
+AppId=unlockerextended-ibay770-x64
 AppName=UnlockerExtended
 AppVersion=2.5.0
 AppPublisher=ibay770

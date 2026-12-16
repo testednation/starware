@@ -1,5 +1,5 @@
 [Setup]
-AppId={explorerextended-ibay770}
+AppId=explorerextended-ibay770-x86
 AppName=explorerextended
 AppVersion=1.0.0
 AppPublisher=ibay770

@@ -1,5 +1,5 @@
 [Setup]
-AppId={dwmw-ibay770}
+AppId=dwmw-ibay770-x86
 AppName=dwmw
 AppVersion=1.0.0
 AppPublisher=ibay770

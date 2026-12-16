@@ -1,5 +1,5 @@
 [Setup]
-AppId={paper-studio-ibay770}
+AppId=paper-studio-ibay770-x86
 AppName=Paper Studio
 AppVersion=1.0.0
 AppPublisher=ibay770

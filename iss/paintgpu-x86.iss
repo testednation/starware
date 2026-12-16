@@ -1,5 +1,5 @@
 [Setup]
-AppId={paintgpu-ibay770}
+AppId=paintgpu-ibay770-x86
 AppName=PaintGPU
 AppVersion=1.0.0
 AppPublisher=ibay770

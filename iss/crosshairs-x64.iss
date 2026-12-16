@@ -1,5 +1,5 @@
 [Setup]
-AppId={crosshairs-ibay770}
+AppId=crosshairs-ibay770-x64
 AppName=Crosshairs
 AppVersion=1.0.0
 AppPublisher=ibay770

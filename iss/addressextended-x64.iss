@@ -1,5 +1,5 @@
 [Setup]
-AppId={addressextended-ibay770}
+AppId=addressextended-ibay770-x64
 AppName=AddressExtended
 AppVersion=1.0.0
 AppPublisher=ibay770

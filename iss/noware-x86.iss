@@ -1,5 +1,5 @@
 [Setup]
-AppId={noware-ibay770}
+AppId=noware-ibay770-x86
 AppName=NoWare
 AppVersion=2.3.1
 AppPublisher=ibay770

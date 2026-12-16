@@ -1,5 +1,5 @@
 [Setup]
-AppId={stardialog-ibay770}
+AppId=stardialog-ibay770-x86
 AppName=stardialog
 AppVersion=1.0.0
 AppPublisher=ibay770

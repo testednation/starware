@@ -1,5 +1,5 @@
 [Setup]
-AppId={justalshell-ibay770}
+AppId=justalshell-ibay770-x86
 AppName=Justalshell
 AppVersion=1.0.0
 AppPublisher=ibay770

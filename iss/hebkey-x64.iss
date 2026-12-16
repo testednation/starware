@@ -1,5 +1,5 @@
 [Setup]
-AppId={hebkey-ibay770}
+AppId=hebkey-ibay770-x64
 AppName=hebkey
 AppVersion=1.0.0
 AppPublisher=ibay770

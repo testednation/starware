@@ -1,5 +1,5 @@
 [Setup]
-AppId={nowarevm-ibay770}
+AppId=nowarevm-ibay770-x86
 AppName=NoWareVM
 AppVersion=1.0.0
 AppPublisher=ibay770

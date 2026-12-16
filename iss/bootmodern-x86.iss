@@ -1,5 +1,5 @@
 [Setup]
-AppId={bootmodern-ibay770}
+AppId=bootmodern-ibay770-x86
 AppName=BootModern
 AppVersion=1.0.0
 AppPublisher=ibay770

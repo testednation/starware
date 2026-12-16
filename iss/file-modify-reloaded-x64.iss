@@ -1,5 +1,5 @@
 [Setup]
-AppId={file-modify-reloaded-ibay770}
+AppId=file-modify-reloaded-ibay770-x64
 AppName=File Modify Reloaded
 AppVersion=1.0.0
 AppPublisher=ibay770

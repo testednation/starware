@@ -1,5 +1,5 @@
 [Setup]
-AppId={PatchPEExtended-ibay770}
+AppId=PatchPEExtended-ibay770-x64
 AppName=PatchPEExtended
 AppVersion=1.0.0
 AppPublisher=ibay770

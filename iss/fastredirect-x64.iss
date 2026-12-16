@@ -1,5 +1,5 @@
 [Setup]
-AppId={fastredirect-ibay770}
+AppId=fastredirect-ibay770-x64
 AppName=FastRedirect
 AppVersion=2.0.1
 AppPublisher=ibay770

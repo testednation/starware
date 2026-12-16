@@ -1,5 +1,5 @@
 [Setup]
-AppId={epsonphotoplus-universal-ibay770}
+AppId=epsonphotoplus-universal-ibay770-x64
 AppName=EpsonPhotoPlus-Universal
 AppVersion=1.0.0
 AppPublisher=ibay770

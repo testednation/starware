@@ -1,5 +1,5 @@
 [Setup]
-AppId={starboot-ibay770}
+AppId=starboot-ibay770-x64
 AppName=StarBoot
 AppVersion=1.0.0
 AppPublisher=ibay770

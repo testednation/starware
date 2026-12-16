@@ -1,5 +1,5 @@
 [Setup]
-AppId={exescript-ibay770}
+AppId=exescript-ibay770-x86
 AppName=StarPack
 AppVersion=1.0.0
 AppPublisher=ibay770

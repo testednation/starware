@@ -1,5 +1,5 @@
 [Setup]
-AppId={stardroid-ibay770}
+AppId=stardroid-ibay770-x64
 AppName=StarDroid
 AppVersion=1.0.0
 AppPublisher=ibay770

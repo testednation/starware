@@ -1,5 +1,5 @@
 [Setup]
-AppId={voidsearch-ibay770}
+AppId=voidsearch-ibay770-x86
 AppName=VOIDSearch
 AppVersion=1.0.0
 AppPublisher=ibay770

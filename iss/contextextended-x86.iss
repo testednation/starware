@@ -1,5 +1,5 @@
 [Setup]
-AppId={contextextended-ibay770}
+AppId=contextextended-ibay770-x86
 AppName=ContextExtended
 AppVersion=1.0.0
 AppPublisher=ibay770
