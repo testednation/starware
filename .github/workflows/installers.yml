@@ -1,0 +1,61 @@
+name: Build Inno installers
+on:
+  push:
+    branches: [inno-installers]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  installers:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Inno Setup 6.7.4
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://github.com/jrsoftware/issrc/releases/download/is-6_7_4/innosetup-6.7.4.exe" -OutFile "$env:RUNNER_TEMP\innosetup.exe"
+          Start-Process "$env:RUNNER_TEMP\innosetup.exe" -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/SP-" -Wait
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { $iscc = "C:\Program Files\Inno Setup 6\ISCC.exe" }
+          if (-not (Test-Path $iscc)) { throw "ISCC not found" }
+          "ISCC=$iscc" | Out-File -FilePath $env:GITHUB_ENV -Append
+      - name: Build installers
+        shell: pwsh
+        run: |
+          $manifest = Get-Content manifest.json -Raw | ConvertFrom-Json
+          New-Item -ItemType Directory -Force dist | Out-Null
+          $results = @()
+          foreach ($p in $manifest) {
+            foreach ($arch in @("x64","x86")) {
+              $zipUrl = $p."${arch}_zip"
+              if (-not $zipUrl) { continue }
+              $work = "work\$($p.slug)"
+              $payload = "$work\payload-$arch"
+              New-Item -ItemType Directory -Force $payload | Out-Null
+              try {
+                Invoke-WebRequest -Uri $zipUrl -OutFile "$work\payload-$arch.zip"
+                Expand-Archive -Path "$work\payload-$arch.zip" -DestinationPath $payload -Force
+                # x64 portable zip of pilot projects also contains x86 files; drop mismatched arch files
+                if ($arch -eq "x64") { Get-ChildItem $payload -Filter "*-x86.*" | Remove-Item -Force }
+                if ($arch -eq "x86") { Get-ChildItem $payload -Filter "*-x64.*" | Remove-Item -Force }
+                Copy-Item "iss\$($p.slug)-$arch.iss" "$work\setup-$arch.iss" -Force
+                & $env:ISCC "$work\setup-$arch.iss" | Tee-Object -FilePath "$work\iscc-$arch.log"
+                if ($LASTEXITCODE -ne 0) { throw "ISCC exit $LASTEXITCODE" }
+                $out = Get-ChildItem "$work\output\*.exe" | Select-Object -First 1
+                if (-not $out) { throw "no installer output" }
+                Copy-Item $out.FullName "dist\$($out.Name)" -Force
+                $results += "$($p.slug) $arch OK $($out.Name)"
+              } catch {
+                $results += "$($p.slug) $arch FAILED $($_.Exception.Message)"
+              }
+            }
+          }
+          $results | Tee-Object -FilePath dist\results.txt
+      - name: Publish GitHub release with installers
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "installers-" + (Get-Date -Format "yyyyMMdd-HHmmss")
+          gh release create $tag dist\* --title "Inno installers $tag" --notes "Inno Setup installers built for GitLab releases. See results.txt."
+          "TAG=$tag" | Out-File -FilePath $env:GITHUB_ENV -Append
