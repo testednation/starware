@@ -203,5 +203,14 @@
     "note": "ONE unified installer, flat payload zip payload64.exe+payload32.exe+drivers/refs; both arch slots compile same OutputBaseFilename.",
     "x86_zip": "https://gitlab.com/api/v4/projects/89851486/packages/generic/winstallreloaded/2.3.4/WinStallReloaded-2.3.4-unified-payload2.zip",
     "x64_zip": "https://gitlab.com/api/v4/projects/89851486/packages/generic/winstallreloaded/2.3.4/WinStallReloaded-2.3.4-unified-payload2.zip"
+  },
+  {
+    "slug": "atlaskit",
+    "path": "ibay770/atlaskit",
+    "tag": "v1.21.0",
+    "unified": true,
+    "note": "Repo installer/AtlasKit.iss adapted: exact v1.21.0 staged tree (both exes+profiles) + setup icon; both arch slots compile same OutputBaseFilename AtlasKit-1.21.0-setup.",
+    "x64_zip": "https://gitlab.com/api/v4/projects/90108178/packages/generic/atlaskit/1.21.0/AtlasKit-1.21.0-inno-payload.zip",
+    "x86_zip": "https://gitlab.com/api/v4/projects/90108178/packages/generic/atlaskit/1.21.0/AtlasKit-1.21.0-inno-payload.zip"
   }
 ]
