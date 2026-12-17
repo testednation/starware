@@ -212,5 +212,12 @@
   "note": "Repo installer/AtlasKit.iss adapted: exact v1.21.0 staged tree (both exes+profiles) + setup icon; both arch slots compile same OutputBaseFilename AtlasKit-1.21.0-setup.",
   "x64_zip": "https://gitlab.com/api/v4/projects/90108178/packages/generic/atlaskit/1.21.0/AtlasKit-1.21.0-inno-payload.zip",
   "x86_zip": "https://gitlab.com/api/v4/projects/90108178/packages/generic/atlaskit/1.21.0/AtlasKit-1.21.0-inno-payload.zip"
+ },
+ {
+  "slug": "browserredone",
+  "path": "ibay770/browserredone",
+  "tag": "v1.4.0",
+  "x64_zip": "https://gitlab.com/ibay770/browserredone/uploads/34b432e4b64392a657d6ce7d2c95e368/BrowserRedone-1.4.0-x64-portable.zip",
+  "x86_zip": "https://gitlab.com/ibay770/browserredone/uploads/24a74ed248311e600c43d86d25c18762/BrowserRedone-1.4.0-x86-portable.zip"
  }
 ]
