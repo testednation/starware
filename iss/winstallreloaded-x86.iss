@@ -1,22 +1,22 @@
-; WinStallReloaded 2.5.0 UNIFIED installer: one Setup.exe, x64 payload on
+; WinStallReloaded 2.6.0 UNIFIED installer: one Setup.exe, x64 payload on
 ; 64-bit Windows, x86 payload on 32-bit Windows. Combined payload zip
 ; (payload-x64\ + payload-x86\) extracted to payload-x86\.
 [Setup]
 AppId=winstallreloaded-ibay770-unified
 AppName=WinStallReloaded
-AppVersion=2.5.0
+AppVersion=2.6.0
 AppPublisher=ibay770
 DefaultDirName={autopf}\WinStallReloaded
 DefaultGroupName=WinStallReloaded
 DisableProgramGroupPage=yes
 OutputDir=output
-OutputBaseFilename=WinStallReloaded-2.5.0-Setup
+OutputBaseFilename=WinStallReloaded-2.6.0-Setup
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
 PrivilegesRequired=admin
 ArchitecturesInstallIn64BitMode=x64compatible
-UninstallDisplayName=WinStallReloaded 2.5.0 (Unified x64/x86)
+UninstallDisplayName=WinStallReloaded 2.6.0 (Unified x64/x86)
 
 [Files]
 Source: "payload-x86\payload64.exe"; DestDir: "{app}"; DestName: "WinStallReloaded.exe"; Flags: ignoreversion; Check: Is64BitInstallMode
