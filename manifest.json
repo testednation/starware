@@ -198,11 +198,11 @@
   {
     "slug": "winstallreloaded",
     "path": "ibay770/winstallreloaded",
-    "tag": "v2.3.4",
+    "tag": "v2.3.5",
     "unified": true,
     "note": "ONE unified installer, flat payload zip payload64.exe+payload32.exe+drivers/refs; both arch slots compile same OutputBaseFilename.",
-    "x86_zip": "https://gitlab.com/api/v4/projects/89851486/packages/generic/winstallreloaded/2.3.4/WinStallReloaded-2.3.4-unified-payload2.zip",
-    "x64_zip": "https://gitlab.com/api/v4/projects/89851486/packages/generic/winstallreloaded/2.3.4/WinStallReloaded-2.3.4-unified-payload2.zip"
+    "x86_zip": "https://gitlab.com/api/v4/projects/89851486/packages/generic/winstallreloaded/2.3.5/WinStallReloaded-2.3.5-unified-payload.zip",
+    "x64_zip": "https://gitlab.com/api/v4/projects/89851486/packages/generic/winstallreloaded/2.3.5/WinStallReloaded-2.3.5-unified-payload.zip"
   },
   {
     "slug": "atlaskit",
