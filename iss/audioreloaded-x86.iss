@@ -3,7 +3,7 @@
 ; Expects flat payload folder dist\x86\ (same layout as the x86 ZIP).
 ; Runs on 32-bit and 64-bit Windows 7+. For XP use AudioReloaded-XP.iss.
 #define MyAppName "AudioReloaded"
-#define MyAppVersion "0.1.0"
+#define MyAppVersion "0.1.1"
 #define MyAppPublisher "AudioReloaded contributors"
 
 [Setup]
@@ -11,6 +11,8 @@ AppId=audioreloaded-ibay770-x86
 AppName={#MyAppName} (32-bit)
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
+SetupIconFile=payload-x86\assets\icon.ico
+UninstallDisplayIcon={app}\assets\icon.ico
 DefaultDirName={autopf}\AudioReloaded
 DefaultGroupName=AudioReloaded
 DisableProgramGroupPage=yes
@@ -34,12 +36,12 @@ Name: "apo"; Description: "Register the system-effects APO so presets apply to A
 Source: "payload-x86\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion
 
 [Icons]
-Name: "{group}\AudioReloaded"; Filename: "{app}\audioreloaded-gui.exe"; Tasks: gui
-Name: "{group}\AudioReloaded status (command line)"; Filename: "{cmd}"; Parameters: "/k ""{app}\audioreloadedctl.exe"" status"; WorkingDir: "{app}"
-Name: "{group}\AudioReloaded presets (command line)"; Filename: "{cmd}"; Parameters: "/k ""{app}\audioreloadedctl.exe"" presets"; WorkingDir: "{app}"
+Name: "{group}\AudioReloaded"; Filename: "{app}\audioreloaded-gui.exe"; IconFilename: "{app}\assets\icon.ico"; Tasks: gui
+Name: "{group}\AudioReloaded status (command line)"; Filename: "{cmd}"; Parameters: "/k ""{app}\audioreloadedctl.exe"" status"; WorkingDir: "{app}"; IconFilename: "{app}\assets\icon.ico"
+Name: "{group}\AudioReloaded presets (command line)"; Filename: "{cmd}"; Parameters: "/k ""{app}\audioreloadedctl.exe"" presets"; WorkingDir: "{app}"; IconFilename: "{app}\assets\icon.ico"
 Name: "{group}\Beginner guide"; Filename: "{app}\docs\BEGINNERS.md"
-Name: "{autodesktop}\AudioReloaded"; Filename: "{app}\audioreloaded-gui.exe"; Tasks: desktopicon
-Name: "{userstartup}\AudioReloaded tray"; Filename: "{app}\audioreloaded-gui.exe"; Parameters: "--tray"; Tasks: autostart
+Name: "{autodesktop}\AudioReloaded"; Filename: "{app}\audioreloaded-gui.exe"; IconFilename: "{app}\assets\icon.ico"; Tasks: desktopicon
+Name: "{userstartup}\AudioReloaded tray"; Filename: "{app}\audioreloaded-gui.exe"; Parameters: "--tray"; IconFilename: "{app}\assets\icon.ico"; Tasks: autostart
 
 [Run]
 Filename: "powershell.exe"; Parameters: "-ExecutionPolicy Bypass -File ""{app}\scripts\install.ps1"""; \

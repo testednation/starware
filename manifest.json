@@ -212,5 +212,14 @@
   "note": "Repo installer/AtlasKit.iss adapted: exact v1.21.0 staged tree (both exes+profiles) + setup icon; both arch slots compile same OutputBaseFilename AtlasKit-1.21.0-setup.",
   "x64_zip": "https://gitlab.com/api/v4/projects/90108178/packages/generic/atlaskit/1.21.0/AtlasKit-1.21.0-inno-payload.zip",
   "x86_zip": "https://gitlab.com/api/v4/projects/90108178/packages/generic/atlaskit/1.21.0/AtlasKit-1.21.0-inno-payload.zip"
+ },
+ {
+  "slug": "audioreloaded",
+  "path": "ibay770/audioreloaded",
+  "tag": "v0.1.1",
+  "unified": true,
+  "note": "x64 slot = combined payload zip (x64/+x86/ subfolders) -> unified AudioReloaded-0.1.1-Setup.exe; x86 slot = x86 portable zip -> AudioReloaded-0.1.1-Setup-x86.exe. Payload URLs are Muse storage, expire 2026-12-19.",
+  "x64_zip": "https://muse.ai/files/1238889575984831/1854837472227189/oa5uchvdrlobbh4k2zeo2zpw/audioreloaded-0.1.1-inno-payload.zip",
+  "x86_zip": "https://muse.ai/files/1238889575984831/993190200275579/pfufeyqr8bzrg32hg2spof1s/audioreloaded-0.1.1-windows-x86.zip"
  }
 ]
