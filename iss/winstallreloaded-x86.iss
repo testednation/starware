@@ -19,10 +19,10 @@ ArchitecturesInstallIn64BitMode=x64compatible
 UninstallDisplayName=WinStallReloaded 2.3.4 (Unified x64/x86)
 
 [Files]
-Source: "payload-x86\payload-x64\WinStallReloaded-2.3.4-x64.exe"; DestDir: "{app}"; DestName: "WinStallReloaded.exe"; Flags: ignoreversion; Check: Is64BitInstallMode
-Source: "payload-x86\payload-x86\WinStallReloaded-2.3.4-x86.exe"; DestDir: "{app}"; DestName: "WinStallReloaded.exe"; Flags: ignoreversion; Check: not Is64BitInstallMode
-Source: "payload-x86\payload-x64\drivers\refs\*"; DestDir: "{app}\drivers\refs"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "payload-x86\payload-x64\README.md"; DestDir: "{app}"; Flags: ignoreversion
+Source: "payload-x86\payload64.exe"; DestDir: "{app}"; DestName: "WinStallReloaded.exe"; Flags: ignoreversion; Check: Is64BitInstallMode
+Source: "payload-x86\payload32.exe"; DestDir: "{app}"; DestName: "WinStallReloaded.exe"; Flags: ignoreversion; Check: not Is64BitInstallMode
+Source: "payload-x86\drivers\refs\*"; DestDir: "{app}\drivers\refs"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "payload-x86\README.md"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\WinStallReloaded"; Filename: "{app}\WinStallReloaded.exe"
