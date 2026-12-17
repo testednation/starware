@@ -194,5 +194,13 @@
   "tag": "v1.0.0",
   "x64_zip": "https://gitlab.com/api/v4/projects/90159066/packages/generic/voidsearch/1.0.0/voidsearch-v1.0.0-portable.zip",
   "x86_zip": "https://gitlab.com/api/v4/projects/90159066/packages/generic/voidsearch/1.0.0/voidsearch-v1.0.0-portable-x86.zip"
+ },
+ {
+  "slug": "winstallreloaded",
+  "path": "ibay770/winstallreloaded",
+  "tag": "v2.3.2",
+  "unified": true,
+  "note": "ONE unified installer: x86_zip is a combined payload zip containing payload-x64/ and payload-x86/; iss/winstallreloaded-x86.iss is the unified script (Is64BitInstallMode picks native payload). No x64_zip so the per-arch loop compiles it once.",
+  "x86_zip": "https://gitlab.com/api/v4/projects/89851486/packages/generic/winstallreloaded/2.3.2/WinStallReloaded-2.3.2-unified-payload.zip"
  }
 ]
