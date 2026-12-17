@@ -217,7 +217,7 @@
   "slug": "browserredone",
   "path": "ibay770/browserredone",
   "tag": "v1.4.0",
-  "x64_zip": "https://gitlab.com/ibay770/browserredone/uploads/34b432e4b64392a657d6ce7d2c95e368/BrowserRedone-1.4.0-x64-portable.zip",
-  "x86_zip": "https://gitlab.com/ibay770/browserredone/uploads/24a74ed248311e600c43d86d25c18762/BrowserRedone-1.4.0-x86-portable.zip"
+  "x64_zip": "https://gitlab.com/ibay770/browserredone/-/releases/v1.4.0/downloads/BrowserRedone-1.4.0-x64-portable.zip",
+  "x86_zip": "https://gitlab.com/ibay770/browserredone/-/releases/v1.4.0/downloads/BrowserRedone-1.4.0-x86-portable.zip"
  }
 ]
