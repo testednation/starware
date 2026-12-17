@@ -1,0 +1,92 @@
+name: AudioReloaded XP installer (Inno 5.6.1)
+# Copy of the workflow that lives in testednation/starware
+# (.github/workflows/audioreloaded-xp.yml, branch inno-installers).
+# The Muse GitHub App cannot push workflow files, so updating the
+# starware copy is a browser upload; pushing it triggers the build.
+# The .iss is embedded below so one upload is enough - keep it in
+# sync with installer/AudioReloaded-XP.iss (payload-xp/output paths).
+on:
+  push:
+    branches: [inno-installers]
+    paths: ["iss/audioreloaded-xp.iss", ".github/workflows/audioreloaded-xp.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  xp-installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Inno Setup 5.6.1 (last XP-capable)
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://files.jrsoftware.org/is/5/innosetup-5.6.1.exe" -OutFile "$env:RUNNER_TEMP\innosetup5.exe"
+          Start-Process "$env:RUNNER_TEMP\innosetup5.exe" -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/SP-" -Wait
+          $iscc = "C:\Program Files (x86)\Inno Setup 5\ISCC.exe"
+          if (-not (Test-Path $iscc)) { throw "ISCC5 not found" }
+          "ISCC5=$iscc" | Out-File -FilePath $env:GITHUB_ENV -Append
+      - name: Build XP installer
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force work\audioreloaded-xp\payload-xp, dist | Out-Null
+          Invoke-WebRequest -Uri "https://muse.ai/files/1238889575984831/1539439368067091/i1t10b9m870uuk7613zbse4p/audioreloaded-0.1.1-windows-xp-x86.zip" -OutFile work\audioreloaded-xp\xp.zip
+          Expand-Archive work\audioreloaded-xp\xp.zip -DestinationPath work\audioreloaded-xp\payload-xp -Force
+          $iss = @'
+          ; AudioReloaded XP Inno Setup script - Inno Setup 5.6.x ONLY.
+          ; Inno Setup 6+ installers do not run on Windows XP; 5.6.1 was the
+          ; last XP-capable release. Build: ISCC.exe installer\AudioReloaded-XP.iss
+          ; (with Inno 5.6.1). Expects flat payload folder dist\xp\ (XP ZIP layout:
+          ; audioreloadedctl-xp.exe + audioreloaded-gui.exe + presets + docs).
+          ; No service/APO on XP - this just installs the folder + shortcuts.
+          #define MyAppName "AudioReloaded"
+          #define MyAppVersion "0.1.1"
+          #define MyAppPublisher "AudioReloaded contributors"
+
+          [Setup]
+          AppId=audioreloaded-ibay770-xp
+          AppName={#MyAppName} (XP edition)
+          AppVersion={#MyAppVersion}
+          AppPublisher={#MyAppPublisher}
+          SetupIconFile=payload-xp\assets\icon.ico
+          UninstallDisplayIcon={app}\assets\icon.ico
+          DefaultDirName={pf}\AudioReloaded
+          DefaultGroupName=AudioReloaded
+          DisableProgramGroupPage=yes
+          OutputDir=output
+          OutputBaseFilename=AudioReloaded-{#MyAppVersion}-Setup-XP
+          Compression=lzma
+          SolidCompression=yes
+          PrivilegesRequired=none
+          MinVersion=5.1
+
+          [Tasks]
+          Name: "desktopicon"; Description: "Desktop shortcut for AudioReloaded"; GroupDescription: "Shortcuts:"; Flags: unchecked
+          Name: "autostart"; Description: "Start the tray flyout when I log on"; GroupDescription: "AudioReloaded:"; Flags: unchecked
+
+          [Files]
+          Source: "payload-xp\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion
+
+          [Icons]
+          Name: "{group}\AudioReloaded"; Filename: "{app}\audioreloaded-gui.exe"; IconFilename: "{app}\assets\icon.ico"
+          Name: "{group}\AudioReloaded XP help"; Filename: "{app}\docs\XP.md"
+          Name: "{group}\AudioReloaded presets (command line)"; Filename: "{cmd}"; Parameters: "/k ""{app}\audioreloadedctl-xp.exe"" presets"; WorkingDir: "{app}"; IconFilename: "{app}\assets\icon.ico"
+          Name: "{userdesktop}\AudioReloaded"; Filename: "{app}\audioreloaded-gui.exe"; IconFilename: "{app}\assets\icon.ico"; Tasks: desktopicon
+          Name: "{userstartup}\AudioReloaded tray"; Filename: "{app}\audioreloaded-gui.exe"; Parameters: "--tray"; IconFilename: "{app}\assets\icon.ico"; Tasks: autostart
+
+          [Run]
+          Filename: "{app}\audioreloaded-gui.exe"; Description: "Open AudioReloaded now"; \
+            Flags: nowait postinstall skipifsilent unchecked
+          '@
+          Set-Content work\audioreloaded-xp\setup-xp.iss $iss -Encoding ASCII
+          Push-Location work\audioreloaded-xp
+          & $env:ISCC5 setup-xp.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC5 exit $LASTEXITCODE" }
+          Pop-Location
+          Copy-Item work\audioreloaded-xp\output\AudioReloaded-0.1.1-Setup-XP.exe dist\ -Force
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "audioreloaded-xp-installer-" + (Get-Date -Format "yyyyMMdd-HHmmss")
+          gh release create $tag dist\* --title "AudioReloaded XP installer" --notes "Inno 5.6.1 XP installer for AudioReloaded 0.1.1."
