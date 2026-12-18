@@ -1,0 +1,61 @@
+name: Build UltraView2 XP installer (Inno 5.6.1)
+
+on:
+  push:
+    branches: [inno-installers]
+    paths:
+      - '.github/workflows/ultraview2-xp.yml'
+      - 'iss/ultraview2-x86.iss'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download UltraView2 XP payload
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Invoke-WebRequest -Uri 'https://gitlab.com/-/project/90001950/uploads/625608552b6fc27cb91a3ca18df8d377/UltraView2-0.11.0-xp-x86-portable.zip' -OutFile payload.zip
+          New-Item -ItemType Directory -Force work | Out-Null
+          Expand-Archive -Path payload.zip -DestinationPath work/payload-x86 -Force
+          Copy-Item iss/ultraview2-x86.iss work/setup-x86.iss
+          Get-ChildItem work/payload-x86 | Select-Object -First 20 Name
+      - name: Install Inno Setup 5.6.1 (Unicode, last XP-compatible)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $iscc = 'C:\Program Files (x86)\Inno Setup 5\ISCC.exe'
+          if (-not (Test-Path $iscc)) {
+            Invoke-WebRequest -Uri 'https://files.jrsoftware.org/is/5/innosetup-5.6.1-unicode.exe' -OutFile inno5.exe
+            Start-Process -FilePath .\inno5.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/SP-' -Wait
+          }
+          if (-not (Test-Path $iscc)) { throw 'Inno Setup 5 ISCC.exe not found after install' }
+          & $iscc /?
+      - name: Compile UltraView2 XP installer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $iscc = 'C:\Program Files (x86)\Inno Setup 5\ISCC.exe'
+          Push-Location work
+          & $iscc setup-x86.iss
+          $code = $LASTEXITCODE
+          Pop-Location
+          if ($code -ne 0) { throw "ISCC failed with exit code $code" }
+          Get-ChildItem work/output
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = Get-ChildItem work/output/*.exe | Select-Object -First 1
+          if (-not $exe) { throw 'No installer exe produced' }
+          $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+          $tag = "ultraview2-xp-installer-$stamp"
+          gh release create $tag $exe.FullName --title "UltraView2 XP installer $stamp" --notes "UltraView2 0.11.0 Windows XP x86 installer built with Inno Setup 5.6.1 (MinVersion 5.1.2600) from iss/ultraview2-x86.iss on branch inno-installers."
+          Write-Host "Published $tag with $($exe.Name) ($($exe.Length) bytes)"
