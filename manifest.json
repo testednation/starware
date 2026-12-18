@@ -219,11 +219,5 @@
   "tag": "v1.4.1",
   "x64_zip": "https://raw.githubusercontent.com/testednation/starware/inno-installers/payloads/BrowserRedone-1.4.1-x64-portable.zip",
   "x86_zip": "https://raw.githubusercontent.com/testednation/starware/inno-installers/payloads/BrowserRedone-1.4.1-x86-portable.zip"
- },
- {
-  "slug": "ultraview2",
-  "path": "ibay770/ultraview2",
-  "tag": "v0.11.0",
-  "x86_zip": "https://gitlab.com/-/project/90001950/uploads/625608552b6fc27cb91a3ca18df8d377/UltraView2-0.11.0-xp-x86-portable.zip"
  }
 ]
