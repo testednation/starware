@@ -1,32 +1,32 @@
-; BrowserRedone 1.4.0 Inno Setup installer (x86) - adapted from
+; BrowserRedone 1.4.1 Inno Setup installer (x86) - adapted from
 ; installer/BrowserRedone.iss in ibay770/browserredone for the GitHub
-; Windows-runner builder. Payload is the flat v1.4.0 portable ZIP tree.
+; Windows-runner builder. Payload is the flat v1.4.1 portable ZIP tree.
 ; NOTE: x86 OutputBaseFilename uses "32bit" so it sorts before the x64
 ; installer in the shared output dir (workflow copies the first exe);
-; it is renamed to BrowserRedone-1.4.0-x86-Setup.exe when mirrored.
+; it is renamed to BrowserRedone-1.4.1-x86-Setup.exe when mirrored.
 
 [Setup]
 AppId={{8E3D9A61-4F2B-4E91-9B17-6C0A2D4F8E12}
 AppName=BrowserRedone
-AppVersion=1.4.0
-AppVerName=BrowserRedone 1.4.0 (32-bit (x86))
+AppVersion=1.4.1
+AppVerName=BrowserRedone 1.4.1 (32-bit (x86))
 AppPublisher=BrowserRedone
 DefaultDirName={autopf}\BrowserRedone
 DefaultGroupName=BrowserRedone
 AllowNoIcons=yes
 OutputDir=output
-OutputBaseFilename=BrowserRedone-1.4.0-32bit-Setup
+OutputBaseFilename=BrowserRedone-1.4.1-32bit-Setup
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
 UninstallDisplayIcon={app}\BrowserRedone.exe
-UninstallDisplayName=BrowserRedone 1.4.0 (32-bit (x86))
-VersionInfoVersion=1.4.0.0
+UninstallDisplayName=BrowserRedone 1.4.1 (32-bit (x86))
+VersionInfoVersion=1.4.1.0
 VersionInfoProductName=BrowserRedone
-VersionInfoProductVersion=1.4.0.0
-VersionInfoDescription=BrowserRedone 1.4.0 (32-bit (x86)) Setup
+VersionInfoProductVersion=1.4.1.0
+VersionInfoDescription=BrowserRedone 1.4.1 (32-bit (x86)) Setup
 ArchitecturesAllowed=x86compatible
 
 [Languages]
