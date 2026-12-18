@@ -35,7 +35,6 @@ jobs:
             Start-Process -FilePath .\inno5.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/SP-' -Wait
           }
           if (-not (Test-Path $iscc)) { throw 'Inno Setup 5 ISCC.exe not found after install' }
-          & $iscc /?
       - name: Compile UltraView2 XP installer
         shell: pwsh
         run: |
