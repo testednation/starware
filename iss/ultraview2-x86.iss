@@ -1,6 +1,6 @@
-; Runner variant: payload-x86 = extracted UltraView2-0.12.0-xp-x86-portable.zip (GitLab release asset)
+; Runner variant: payload-x86 = extracted UltraView2-0.13.0-xp-x86-portable.zip (GitLab release asset)
 ; UltraView2 Windows XP SP3 Legacy Edition (32-bit x86, zero Ultralight/UCRT DLLs, subsystem 5.01)
-; v0.12.0 cross-build edition: packages the staged payload in payload-x86
+; v0.13.0 cross-build edition: packages the staged payload in payload-x86
 ; (Trident WebView2Loader.dll + EmbeddedBrowserWebView.dll, electron-shim, docs).
 ; NOTE: stage-xp has NO OrdoWebView2.v3.ocx, UltraViewShell.dll, UltraViewManager.exe,
 ; UltraElectron.exe, MiniBar, Tester or XPProxy binaries, so the Ordo-replacement,
@@ -12,7 +12,7 @@
 ; cannot target XP SP3 (MinVersion=5.1.2600 below).
 #define AppName "UltraView WebView2 Replacement (Windows XP x86)"
 #ifndef AppVersion
-  #define AppVersion "0.12.0"
+  #define AppVersion "0.13.0"
 #endif
 #define AppPublisher "UltraView"
 
