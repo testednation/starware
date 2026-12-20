@@ -14,10 +14,10 @@
 ; ===========================================================================
 
 #ifndef SL_BUILD
-  #define SL_BUILD "76"
+  #define SL_BUILD "77"
 #endif
 #ifndef SL_VERSION
-  #define SL_VERSION "1.0.76"
+  #define SL_VERSION "1.0.77"
 #endif
 
 [Setup]
