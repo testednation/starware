@@ -1,0 +1,43 @@
+name: StarLauncher Build 76 installer (Inno 6)
+on:
+  push:
+    branches: [inno-installers]
+    paths: ["iss/starlauncher.iss", ".github/workflows/starlauncher.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Inno Setup 6.7.4
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://github.com/jrsoftware/issrc/releases/download/is-6_7_4/innosetup-6.7.4.exe" -OutFile "$env:RUNNER_TEMP\innosetup.exe"
+          Start-Process "$env:RUNNER_TEMP\innosetup.exe" -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/SP-" -Wait
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { throw "ISCC not found" }
+          "ISCC=$iscc" | Out-File -FilePath $env:GITHUB_ENV -Append
+      - name: Build StarLauncher-Setup-v1.0.76.exe
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force work\starlauncher\payload, dist | Out-Null
+          Invoke-WebRequest -Uri "https://gitlab.com/-/project/90125922/uploads/dd79e66b54dbcd64b5ee9a09ad9c0a82/StarLauncher-v1.0.76.zip" -OutFile work\starlauncher\portable.zip
+          Expand-Archive work\starlauncher\portable.zip -DestinationPath work\starlauncher\extract -Force
+          Copy-Item work\starlauncher\extract\StarLauncher-v1.0.76\* work\starlauncher\payload\ -Force
+          Invoke-WebRequest -Uri "https://gitlab.com/ibay770/starlauncher/-/raw/main/res/app.ico" -OutFile work\starlauncher\payload\app.ico
+          Copy-Item iss\starlauncher.iss work\starlauncher\starlauncher.iss -Force
+          Push-Location work\starlauncher
+          & $env:ISCC /DSL_BUILD=76 /DSL_VERSION=1.0.76 starlauncher.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC exit $LASTEXITCODE" }
+          Pop-Location
+          Copy-Item work\starlauncher\output\StarLauncher-Setup-v1.0.76.exe dist\ -Force
+          Get-FileHash dist\StarLauncher-Setup-v1.0.76.exe -Algorithm SHA256 | Format-List
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "starlauncher-installer-" + (Get-Date -Format "yyyyMMdd-HHmmss")
+          gh release create $tag dist\* --title "StarLauncher Build 76 Inno installer" --notes "Inno Setup 6 installer for StarLauncher Build 76 (v1.0.76), payload from the GitLab v1.0.76 portable ZIP."
