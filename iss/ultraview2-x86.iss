@@ -1,10 +1,10 @@
-; Runner variant: payload-x86 = extracted UltraView2-0.19.0-xp-x86-portable.zip (GitLab release asset)
+; Runner variant: payload-x86 = extracted UltraView2-0.20.0-xp-x86-portable.zip (GitLab release asset)
 ; UltraView2 Windows XP SP3 Legacy Edition (32-bit x86, zero Ultralight/UCRT DLLs, subsystem 5.01)
-; v0.19.0 cross-build edition: packages the staged payload in payload-x86
+; v0.20.0 cross-build edition: packages the staged payload in payload-x86
 ; (Trident WebView2Loader.dll + EmbeddedBrowserWebView.dll, electron-shim, docs).
-; NOTE: stage-xp has NO OrdoWebView2.v3.ocx, UltraViewShell.dll, UltraViewManager.exe,
-; UltraElectron.exe, MiniBar, Tester or XPProxy binaries, so the Ordo-replacement,
-; shell-browser and PATH tasks are removed here. The system WebView2 Runtime
+; v0.20.0 XP payload also includes UltraViewRuntime.exe, Tester, Manager,
+; MiniBar and UltraViewShell.dll (Explorer namespace/preview/thumbnail/context
+; menu), so the shell registration task is included. The system WebView2 Runtime
 ; registration is kept because the Trident EmbeddedBrowserWebView.dll IS included
 ; (staged under runtime\140.0.3.0\EBWebView\x86 like the full build).
 ; Default install folder is UltraView2 (not OrdoWebView2Control.v3).
@@ -12,7 +12,7 @@
 ; cannot target XP SP3 (MinVersion=5.1.2600 below).
 #define AppName "UltraView WebView2 Replacement (Windows XP x86)"
 #ifndef AppVersion
-  #define AppVersion "0.19.0"
+  #define AppVersion "0.20.0"
 #endif
 #define AppPublisher "UltraView"
 
@@ -25,6 +25,8 @@ DefaultDirName={pf}\UltraView2
 DefaultGroupName={#AppName}
 OutputDir=output
 OutputBaseFilename=UltraView2-{#AppVersion}-xp-x86-Setup
+SetupIconFile=payload-x86\ultraview.ico
+UninstallDisplayIcon={app}\ultraview.ico
 VersionInfoVersion={#AppVersion}.0
 VersionInfoProductVersion={#AppVersion}.0
 VersionInfoDescription={#AppName}
@@ -48,8 +50,15 @@ Source: "payload-x86\EmbeddedBrowserWebView.dll"; DestDir: "{app}\runtime\140.0.
 Source: "payload-x86\WebView2Loader.dll"; DestDir: "{app}\runtime\140.0.3.0\EBWebView\x86"; Flags: ignoreversion restartreplace
 Source: "payload-x86\electron-shim\*"; DestDir: "{app}\electron-shim"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "payload-x86\docs\*"; DestDir: "{app}\docs"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "payload-x86\UltraViewRuntime.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "payload-x86\UltraViewTester.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "payload-x86\UltraViewManager.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "payload-x86\UltraViewMiniBar.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "payload-x86\UltraViewShell.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace
+Source: "payload-x86\ultraview.ico"; DestDir: "{app}"; Flags: ignoreversion
 
 [Tasks]
+Name: "registershell"; Description: "Add 'UltraView Web' browser to Explorer & Open/Save dialogs (Shell Namespace + .uvweb Preview)"; GroupDescription: "Integration options:"; Flags: checkedonce
 Name: "registerwebview2"; Description: "Register UltraView2 as the system WebView2 Runtime (Windows XP SP3)"; GroupDescription: "Integration options:"; Flags: checkedonce
 
 [Registry]
@@ -64,6 +73,15 @@ Root: HKCU; Subkey: "SOFTWARE\Microsoft\EdgeUpdate\ClientState\{{F3017226-FE2A-4
 Root: HKCU; Subkey: "SOFTWARE\Microsoft\EdgeUpdate\ClientState\{{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"; ValueType: string; ValueName: "EBWebView"; ValueData: "{app}\runtime\140.0.3.0"; Tasks: registerwebview2; Flags: uninsdeletevalue
 
 [Icons]
-Name: "{group}\UltraView2 (Windows XP) folder"; Filename: "{app}"
-Name: "{group}\UltraView2 README"; Filename: "{app}\README.md"
-Name: "{group}\UltraView2 parity matrix"; Filename: "{app}\docs\parity.md"
+Name: "{group}\UltraView2 Control Center"; Filename: "{app}\UltraViewManager.exe"; IconFilename: "{app}\ultraview.ico"
+Name: "{group}\UltraView2 Mini-Browser"; Filename: "{app}\UltraViewMiniBar.exe"; IconFilename: "{app}\ultraview.ico"
+Name: "{group}\UltraView2 Live Tester (XP)"; Filename: "{app}\UltraViewTester.exe"; IconFilename: "{app}\ultraview.ico"
+Name: "{group}\UltraView2 (Windows XP) folder"; Filename: "{app}"; IconFilename: "{app}\ultraview.ico"
+Name: "{group}\UltraView2 README"; Filename: "{app}\README.md"; IconFilename: "{app}\ultraview.ico"
+Name: "{group}\UltraView2 parity matrix"; Filename: "{app}\docs\parity.md"; IconFilename: "{app}\ultraview.ico"
+
+[Run]
+Filename: "{sys}\regsvr32.exe"; Parameters: "/s ""{app}\UltraViewShell.dll"""; StatusMsg: "Registering UltraView Web Shell Extension..."; Tasks: registershell; Flags: runhidden waituntilterminated
+
+[UninstallRun]
+Filename: "{sys}\regsvr32.exe"; Parameters: "/s /u ""{app}\UltraViewShell.dll"""; RunOnceId: "UnregisterUltraViewShellXP"; Flags: runhidden waituntilterminated
