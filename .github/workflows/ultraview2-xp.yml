@@ -20,7 +20,7 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          Invoke-WebRequest -Uri 'https://gitlab.com/-/project/90001950/uploads/ac6ced07f5f8b63fc244a12eec31c074/UltraView2-0.20.0-xp-x86-portable.zip' -OutFile payload.zip
+          Invoke-WebRequest -Uri 'https://gitlab.com/-/project/90001950/uploads/93c681c2f724ddf84ccdb7f835e7902e/UltraView2-0.21.0-xp-x86-portable.zip' -OutFile payload.zip
           New-Item -ItemType Directory -Force work | Out-Null
           Expand-Archive -Path payload.zip -DestinationPath work/payload-x86 -Force
           Copy-Item iss/ultraview2-x86.iss work/setup-x86.iss
@@ -56,5 +56,5 @@ jobs:
           if (-not $exe) { throw 'No installer exe produced' }
           $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
           $tag = "ultraview2-xp-installer-$stamp"
-          gh release create $tag $exe.FullName --title "UltraView2 XP installer $stamp" --notes "UltraView2 0.20.0 Windows XP x86 installer built with Inno Setup 5.6.1 (MinVersion 5.1.2600) from iss/ultraview2-x86.iss on branch inno-installers."
+          gh release create $tag $exe.FullName --title "UltraView2 XP installer $stamp" --notes "UltraView2 0.21.0 Windows XP x86 installer built with Inno Setup 5.6.1 (MinVersion 5.1.2600) from iss/ultraview2-x86.iss on branch inno-installers."
           Write-Host "Published $tag with $($exe.Name) ($($exe.Length) bytes)"
