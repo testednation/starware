@@ -1,8 +1,8 @@
-; Runner variant: payload-x86 = extracted UltraView2-0.20.0-xp-x86-portable.zip (GitLab release asset)
+; Runner variant: payload-x86 = extracted UltraView2-0.21.0-xp-x86-portable.zip (GitLab release asset)
 ; UltraView2 Windows XP SP3 Legacy Edition (32-bit x86, zero Ultralight/UCRT DLLs, subsystem 5.01)
-; v0.20.0 cross-build edition: packages the staged payload in payload-x86
+; v0.21.0 cross-build edition: packages the staged payload in payload-x86
 ; (Trident WebView2Loader.dll + EmbeddedBrowserWebView.dll, electron-shim, docs).
-; v0.20.0 XP payload also includes UltraViewRuntime.exe, Tester, Manager,
+; v0.21.0 XP payload also includes UltraViewRuntime.exe, Tester, Manager,
 ; MiniBar and UltraViewShell.dll (Explorer namespace/preview/thumbnail/context
 ; menu), so the shell registration task is included. The system WebView2 Runtime
 ; registration is kept because the Trident EmbeddedBrowserWebView.dll IS included
@@ -12,7 +12,7 @@
 ; cannot target XP SP3 (MinVersion=5.1.2600 below).
 #define AppName "UltraView WebView2 Replacement (Windows XP x86)"
 #ifndef AppVersion
-  #define AppVersion "0.20.0"
+  #define AppVersion "0.21.0"
 #endif
 #define AppPublisher "UltraView"
 
@@ -55,6 +55,8 @@ Source: "payload-x86\UltraViewTester.exe"; DestDir: "{app}"; Flags: ignoreversio
 Source: "payload-x86\UltraViewManager.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "payload-x86\UltraViewMiniBar.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "payload-x86\UltraViewShell.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace
+Source: "payload-x86\libcef.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace
+Source: "payload-x86\UltraViewCefSample.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "payload-x86\ultraview.ico"; DestDir: "{app}"; Flags: ignoreversion
 
 [Tasks]
@@ -75,6 +77,7 @@ Root: HKCU; Subkey: "SOFTWARE\Microsoft\EdgeUpdate\ClientState\{{F3017226-FE2A-4
 [Icons]
 Name: "{group}\UltraView2 Control Center"; Filename: "{app}\UltraViewManager.exe"; IconFilename: "{app}\ultraview.ico"
 Name: "{group}\UltraView2 Mini-Browser"; Filename: "{app}\UltraViewMiniBar.exe"; IconFilename: "{app}\ultraview.ico"
+Name: "{group}\UltraView2 CEF Sample (XP)"; Filename: "{app}\UltraViewCefSample.exe"; IconFilename: "{app}\ultraview.ico"
 Name: "{group}\UltraView2 Live Tester (XP)"; Filename: "{app}\UltraViewTester.exe"; IconFilename: "{app}\ultraview.ico"
 Name: "{group}\UltraView2 (Windows XP) folder"; Filename: "{app}"; IconFilename: "{app}\ultraview.ico"
 Name: "{group}\UltraView2 README"; Filename: "{app}\README.md"; IconFilename: "{app}\ultraview.ico"
